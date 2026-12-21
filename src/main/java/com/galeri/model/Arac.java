@@ -5,7 +5,6 @@ import java.util.Locale;
 
 /**
  * Tüm araçların ortak üst sınıfı.
-
  * ABSTRACT (soyut) sınıf: "new Arac()" yazılamaz. Sadece BinekArac, SUV ve TicariArac gibi
  * alt sınıflardan nesne üretilir. Ortak alanlar burada, sınıfa özel fiyat kuralı alt sınıflardadır.
  */

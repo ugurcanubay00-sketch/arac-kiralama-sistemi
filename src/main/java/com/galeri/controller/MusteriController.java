@@ -8,23 +8,40 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.FontWeight;
 
 import java.sql.SQLException;
 import java.util.Locale;
+import java.util.Set;
 
 /** Müşteri kaydı, düzenleme, silme ve listeleme ekranı. */
 public class MusteriController {
 
     private static final Locale TR = Locale.forLanguageTag("tr-TR");
 
+    @FXML private VBox pnlKok;
+    @FXML private Label lblBaslik;
+    @FXML private VBox pnlFormKart;
+
     @FXML private TextField txtAd;
     @FXML private TextField txtSoyad;
     @FXML private TextField txtTelefon;
     @FXML private TextField txtEhliyetNo;
     @FXML private TextField txtAra;
+
+    @FXML private Button btnEkle;
+    @FXML private Button btnGuncelle;
+    @FXML private Button btnSil;
+    @FXML private Button btnTemizle;
+
+    @FXML private Label lblBolumBaslik;
+    @FXML private Label lblBos;
 
     @FXML private TableView<Musteri> tblMusteriler;
     @FXML private TableColumn<Musteri, Number> colId;
@@ -39,6 +56,8 @@ public class MusteriController {
 
     @FXML
     private void initialize() {
+        gorunumuUygula();
+
         colId.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getId()));
         colAd.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAd()));
         colSoyad.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getSoyad()));
@@ -62,6 +81,26 @@ public class MusteriController {
         });
 
         listele();
+    }
+
+    private void gorunumuUygula() {
+        GorunumYardimci.sayfaArkaplani(pnlKok);
+        GorunumYardimci.yazi(lblBaslik, "#0F172A", 24, FontWeight.BOLD);
+
+        GorunumYardimci.kartStili(pnlFormKart, 12);
+        GorunumYardimci.alanEtiketleriniStille(pnlFormKart, Set.of());
+
+        for (TextField alan : new TextField[]{txtAd, txtSoyad, txtTelefon, txtEhliyetNo, txtAra}) {
+            GorunumYardimci.girdiStili(alan);
+        }
+
+        GorunumYardimci.birincilButon(btnEkle);
+        GorunumYardimci.ikincilButon(btnGuncelle);
+        GorunumYardimci.tehlikeButon(btnSil);
+        GorunumYardimci.ikincilButon(btnTemizle);
+
+        GorunumYardimci.yazi(lblBolumBaslik, "#0F172A", 16, FontWeight.BOLD);
+        GorunumYardimci.yazi(lblBos, "#64748B", 12.5, FontWeight.NORMAL);
     }
 
     @FXML

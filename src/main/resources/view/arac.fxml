@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<VBox prefHeight="720.0" prefWidth="970.0" spacing="16.0" styleClass="sayfa" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.AracController">
+<VBox fx:id="pnlKok" prefHeight="720.0" prefWidth="970.0" spacing="16.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.AracController">
     <padding>
         <Insets bottom="24.0" left="28.0" right="28.0" top="26.0" />
     </padding>
@@ -29,11 +29,11 @@
     <!-- Üst Başlık + Yeni Araç Butonu -->
     <HBox alignment="CENTER_LEFT" spacing="12.0">
         <VBox spacing="3.0">
-            <Label styleClass="sayfa-baslik" text="Araçlar" />
-            <Label fx:id="lblOzet" styleClass="ipucu" text="Filodaki araçlar ve teknik özellikler" />
+            <Label fx:id="lblBaslik" text="Araçlar" />
+            <Label fx:id="lblOzet" text="Filodaki araçlar ve teknik özellikler" />
         </VBox>
         <Region HBox.hgrow="ALWAYS" />
-        <Button graphicTextGap="8.0" mnemonicParsing="false" onAction="#yeniAracAc" styleClass="btn-primary" text="Yeni Araç">
+        <Button fx:id="btnYeniArac" graphicTextGap="8.0" mnemonicParsing="false" onAction="#yeniAracAc" text="Yeni Araç">
             <graphic>
                 <StackPane maxHeight="14.0" maxWidth="14.0" minHeight="14.0" minWidth="14.0" prefHeight="14.0" prefWidth="14.0">
                     <SVGPath content="M7 2 V12 M2 7 H12" fill="TRANSPARENT" stroke="WHITE" strokeLineCap="ROUND" strokeWidth="2.0" />
@@ -44,30 +44,30 @@
 
     <!-- Tip Filtre Hapları + Arama + Durum + Görünüm Anahtarı -->
     <HBox alignment="CENTER_LEFT" spacing="8.0">
-        <ToggleButton fx:id="btnTipTumu" mnemonicParsing="false" onAction="#tipFiltresiDegisti" selected="true" styleClass="filtre-chip" text="Tümü" toggleGroup="$grpTip" />
-        <ToggleButton fx:id="btnTipBinek" mnemonicParsing="false" onAction="#tipFiltresiDegisti" styleClass="filtre-chip" text="Binek" toggleGroup="$grpTip" />
-        <ToggleButton fx:id="btnTipSuv" mnemonicParsing="false" onAction="#tipFiltresiDegisti" styleClass="filtre-chip" text="SUV" toggleGroup="$grpTip" />
-        <ToggleButton fx:id="btnTipTicari" mnemonicParsing="false" onAction="#tipFiltresiDegisti" styleClass="filtre-chip" text="Ticari" toggleGroup="$grpTip" />
+        <ToggleButton fx:id="btnTipTumu" mnemonicParsing="false" onAction="#tipFiltresiDegisti" selected="true" text="Tümü" toggleGroup="$grpTip" />
+        <ToggleButton fx:id="btnTipBinek" mnemonicParsing="false" onAction="#tipFiltresiDegisti" text="Binek" toggleGroup="$grpTip" />
+        <ToggleButton fx:id="btnTipSuv" mnemonicParsing="false" onAction="#tipFiltresiDegisti" text="SUV" toggleGroup="$grpTip" />
+        <ToggleButton fx:id="btnTipTicari" mnemonicParsing="false" onAction="#tipFiltresiDegisti" text="Ticari" toggleGroup="$grpTip" />
 
         <Region HBox.hgrow="ALWAYS" />
 
         <TextField fx:id="txtPlakaFiltre" minWidth="140.0" onKeyReleased="#filtrele" prefWidth="180.0" promptText="Plaka, marka, model ara" />
         <ComboBox fx:id="cmbDurumFiltre" onAction="#filtrele" prefWidth="138.0" promptText="Tüm durumlar" />
-        <Button mnemonicParsing="false" onAction="#filtreyiTemizle" styleClass="btn-link" text="Sıfırla" />
+        <Button fx:id="btnSifirla" mnemonicParsing="false" onAction="#filtreyiTemizle" text="Sıfırla" />
 
-        <HBox alignment="CENTER" spacing="2.0" styleClass="gorunum-cubugu">
-            <ToggleButton fx:id="btnGorunumKart" mnemonicParsing="false" onAction="#gorunumDegistir" selected="true" styleClass="gorunum-btn" text="Kart" toggleGroup="$grpGorunum" />
-            <ToggleButton fx:id="btnGorunumTablo" mnemonicParsing="false" onAction="#gorunumDegistir" styleClass="gorunum-btn" text="Tablo" toggleGroup="$grpGorunum" />
+        <HBox fx:id="pnlGorunumCubugu" alignment="CENTER" spacing="2.0">
+            <ToggleButton fx:id="btnGorunumKart" mnemonicParsing="false" onAction="#gorunumDegistir" selected="true" text="Kart" toggleGroup="$grpGorunum" />
+            <ToggleButton fx:id="btnGorunumTablo" mnemonicParsing="false" onAction="#gorunumDegistir" text="Tablo" toggleGroup="$grpGorunum" />
         </HBox>
     </HBox>
 
     <!-- Ana İçerik: Kart Showroom (Varsayılan) veya Tablo Görünümü -->
     <StackPane VBox.vgrow="ALWAYS">
-        <ListView fx:id="lstAraclar" focusTraversable="false" styleClass="arac-listesi">
+        <ListView fx:id="lstAraclar" focusTraversable="false">
             <placeholder>
                 <VBox alignment="CENTER" spacing="6.0">
-                    <Label style="-fx-font-weight: bold; -fx-text-fill: #334155;" text="Gösterilecek araç bulunamadı" />
-                    <Label styleClass="ipucu" text="Filtreleri sıfırlayabilir veya 'Yeni Araç' butonuyla araç ekleyebilirsiniz." />
+                    <Label fx:id="lblBosBaslik" text="Gösterilecek araç bulunamadı" />
+                    <Label fx:id="lblBosAlt" text="Filtreleri sıfırlayabilir veya 'Yeni Araç' butonuyla araç ekleyebilirsiniz." />
                 </VBox>
             </placeholder>
         </ListView>
@@ -94,11 +94,11 @@
             </TableView>
 
             <HBox alignment="CENTER_RIGHT" spacing="8.0">
-                <Label styleClass="ipucu" text="Detay ve düzenleme için satıra çift tıklayabilirsiniz." />
+                <Label fx:id="lblTabloIpucu" text="Detay ve düzenleme için satıra çift tıklayabilirsiniz." />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="btnTabloKirala" disable="true" mnemonicParsing="false" onAction="#tablodanKirala" styleClass="btn-kirala" text="Kirala" />
-                <Button fx:id="btnTabloDuzenle" disable="true" mnemonicParsing="false" onAction="#tablodanDuzenle" styleClass="btn-secondary" text="Detay / Düzenle" />
-                <Button fx:id="btnTabloSil" disable="true" mnemonicParsing="false" onAction="#tablodanSil" styleClass="btn-danger" text="Sil" />
+                <Button fx:id="btnTabloKirala" disable="true" mnemonicParsing="false" onAction="#tablodanKirala" text="Kirala" />
+                <Button fx:id="btnTabloDuzenle" disable="true" mnemonicParsing="false" onAction="#tablodanDuzenle" text="Detay / Düzenle" />
+                <Button fx:id="btnTabloSil" disable="true" mnemonicParsing="false" onAction="#tablodanSil" text="Sil" />
             </HBox>
         </VBox>
     </StackPane>

@@ -11,19 +11,36 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Control;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.FontWeight;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.Set;
 
 /** Yeni kiralama oluşturma, tutarı otomatik hesaplama ve araç iade alma ekranı. */
 public class KiralamaController {
+
+    @FXML private VBox pnlKok;
+    @FXML private Label lblBaslik;
+    @FXML private VBox pnlFormKart;
+    @FXML private Label lblFormBaslik;
+    @FXML private VBox pnlOzetKart;
+    @FXML private Label lblSureBaslik;
+    @FXML private Label lblTutarBaslik;
+    @FXML private Button btnKirala;
+    @FXML private Label lblListeBaslik;
+    @FXML private Button btnIadeAl;
+    @FXML private Label lblBos;
 
     @FXML private ComboBox<Arac> cmbArac;
     @FXML private ComboBox<Musteri> cmbMusteri;
@@ -46,6 +63,8 @@ public class KiralamaController {
 
     @FXML
     private void initialize() {
+        gorunumuUygula();
+
         // Tablo sütunları
         colArac.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAracBilgisi()));
         colMusteri.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMusteriAdSoyad()));
@@ -85,6 +104,35 @@ public class KiralamaController {
 
         listeleriYenile();
         hesapla();
+    }
+
+    private void gorunumuUygula() {
+        GorunumYardimci.sayfaArkaplani(pnlKok);
+        GorunumYardimci.yazi(lblBaslik, "#0F172A", 24, FontWeight.BOLD);
+
+        // Sol form kartı
+        GorunumYardimci.kartStili(pnlFormKart, 12);
+        GorunumYardimci.yazi(lblFormBaslik, "#0F172A", 16, FontWeight.BOLD);
+        GorunumYardimci.yazi(lblKural, "#64748B", 12.5, FontWeight.NORMAL);
+        GorunumYardimci.alanEtiketleriniStille(pnlFormKart, Set.of(lblFormBaslik, lblKural));
+
+        for (Control girdi : new Control[]{cmbArac, cmbMusteri, dpBaslangic, dpBitis}) {
+            GorunumYardimci.girdiStili(girdi);
+        }
+
+        // Sağ sarı özet kartı (gölgeyi kartStili'nden alıp rengi sıcak sarıya çevirir)
+        GorunumYardimci.kartStili(pnlOzetKart, 12);
+        GorunumYardimci.kutu(pnlOzetKart, "#FFFBEB", "#FDE68A", 12, 1);
+        GorunumYardimci.yazi(lblSureBaslik, "#92400E", 12.5, FontWeight.SEMI_BOLD);
+        GorunumYardimci.yazi(lblGunSayisi, "#0F172A", 17, FontWeight.BOLD);
+        GorunumYardimci.yazi(lblTutarBaslik, "#92400E", 12.5, FontWeight.SEMI_BOLD);
+        GorunumYardimci.yazi(lblToplamTutar, "#78350F", 24, FontWeight.BOLD);
+        GorunumYardimci.birincilButon(btnKirala);
+
+        // Alt liste bölümü
+        GorunumYardimci.yazi(lblListeBaslik, "#0F172A", 16, FontWeight.BOLD);
+        GorunumYardimci.tehlikeButon(btnIadeAl);
+        GorunumYardimci.yazi(lblBos, "#64748B", 12.5, FontWeight.NORMAL);
     }
 
     /** Araçlar ekranındaki "Kirala" butonundan çağrılır; ilgili aracı seçim kutusunda seçer. */

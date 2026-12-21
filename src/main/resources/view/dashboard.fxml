@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<VBox prefHeight="720.0" prefWidth="970.0" spacing="22.0" styleClass="sayfa" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.DashboardController">
+<VBox fx:id="pnlKok" prefHeight="720.0" prefWidth="970.0" spacing="22.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.DashboardController">
    <padding>
       <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
    </padding>
@@ -19,11 +19,11 @@
    <!-- Üst Başlık ve Yenileme -->
    <HBox alignment="CENTER_LEFT" spacing="12.0">
       <VBox spacing="3.0">
-         <Label styleClass="sayfa-baslik" text="Gösterge Paneli" />
-         <Label styleClass="ipucu" text="Güncel filo durumu ve aktif kiralamalar" />
+         <Label fx:id="lblBaslik" text="Gösterge Paneli" />
+         <Label fx:id="lblAltBaslik" text="Güncel filo durumu ve aktif kiralamalar" />
       </VBox>
       <Region HBox.hgrow="ALWAYS" />
-      <Button graphicTextGap="8.0" mnemonicParsing="false" onAction="#yenile" styleClass="btn-secondary" text="Yenile">
+      <Button fx:id="btnYenile" graphicTextGap="8.0" mnemonicParsing="false" onAction="#yenile" text="Yenile">
          <graphic>
             <StackPane maxHeight="16.0" maxWidth="16.0" minHeight="16.0" minWidth="16.0" prefHeight="16.0" prefWidth="16.0">
                <SVGPath content="M13 8 A5 5 0 1 1 11.54 4.46 M11.54 1.8 V4.46 H8.9" fill="TRANSPARENT" stroke="#475569" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="1.6" />
@@ -34,53 +34,65 @@
 
    <!-- Özet Kartları (Durum Noktalı, Düz 1px Çerçeveli) -->
    <HBox spacing="14.0">
-      <VBox maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" styleClass="kart" HBox.hgrow="ALWAYS">
+      <VBox fx:id="kartToplam" maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+         </padding>
          <HBox alignment="CENTER_LEFT">
-            <Label styleClass="kart-baslik" text="Toplam araç" />
+            <Label fx:id="lblToplamBaslik" text="Toplam araç" />
             <Region HBox.hgrow="ALWAYS" />
-            <Region styleClass="durum-nokta, durum-nokta-gri" />
+            <Region fx:id="noktaGri" maxHeight="9.0" maxWidth="9.0" minHeight="9.0" minWidth="9.0" prefHeight="9.0" prefWidth="9.0" />
          </HBox>
-         <Label fx:id="lblToplamArac" styleClass="kart-deger" text="0" />
-         <Label fx:id="lblToplamAracAlt" styleClass="kart-alt-bilgi" text="Filodaki kayıtlı araç" />
+         <Label fx:id="lblToplamArac" text="0" />
+         <Label fx:id="lblToplamAracAlt" text="Filodaki kayıtlı araç" />
       </VBox>
 
-      <VBox maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" styleClass="kart" HBox.hgrow="ALWAYS">
+      <VBox fx:id="kartBosta" maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+         </padding>
          <HBox alignment="CENTER_LEFT">
-            <Label styleClass="kart-baslik" text="Boştaki araç" />
+            <Label fx:id="lblBostaBaslik" text="Boştaki araç" />
             <Region HBox.hgrow="ALWAYS" />
-            <Region styleClass="durum-nokta, durum-nokta-yesil" />
+            <Region fx:id="noktaYesil" maxHeight="9.0" maxWidth="9.0" minHeight="9.0" minWidth="9.0" prefHeight="9.0" prefWidth="9.0" />
          </HBox>
-         <Label fx:id="lblBostaArac" styleClass="kart-deger" text="0" />
-         <Label fx:id="lblBostaAracAlt" styleClass="kart-alt-bilgi" text="Kiralanmaya hazır" />
+         <Label fx:id="lblBostaArac" text="0" />
+         <Label fx:id="lblBostaAracAlt" text="Kiralanmaya hazır" />
       </VBox>
 
-      <VBox maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" styleClass="kart" HBox.hgrow="ALWAYS">
+      <VBox fx:id="kartKirada" maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+         </padding>
          <HBox alignment="CENTER_LEFT">
-            <Label styleClass="kart-baslik" text="Kiradaki araç" />
+            <Label fx:id="lblKiradaBaslik" text="Kiradaki araç" />
             <Region HBox.hgrow="ALWAYS" />
-            <Region styleClass="durum-nokta, durum-nokta-sari" />
+            <Region fx:id="noktaSari" maxHeight="9.0" maxWidth="9.0" minHeight="9.0" minWidth="9.0" prefHeight="9.0" prefWidth="9.0" />
          </HBox>
-         <Label fx:id="lblKiradaArac" styleClass="kart-deger" text="0" />
-         <Label fx:id="lblKiradaAracAlt" styleClass="kart-alt-bilgi" text="Aktif sözleşmedeki araç" />
+         <Label fx:id="lblKiradaArac" text="0" />
+         <Label fx:id="lblKiradaAracAlt" text="Aktif sözleşmedeki araç" />
       </VBox>
 
-      <VBox maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" styleClass="kart" HBox.hgrow="ALWAYS">
+      <VBox fx:id="kartCiro" maxWidth="1.7976931348623157E308" prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+         </padding>
          <HBox alignment="CENTER_LEFT">
-            <Label styleClass="kart-baslik" text="Toplam ciro" />
+            <Label fx:id="lblCiroBaslik" text="Toplam ciro" />
             <Region HBox.hgrow="ALWAYS" />
-            <Region styleClass="durum-nokta, durum-nokta-mavi" />
+            <Region fx:id="noktaMavi" maxHeight="9.0" maxWidth="9.0" minHeight="9.0" minWidth="9.0" prefHeight="9.0" prefWidth="9.0" />
          </HBox>
-         <Label fx:id="lblToplamCiro" styleClass="kart-deger" text="₺0,00" />
-         <Label fx:id="lblToplamCiroAlt" styleClass="kart-alt-bilgi" text="Toplam kira geliri" />
+         <Label fx:id="lblToplamCiro" text="₺0,00" />
+         <Label fx:id="lblToplamCiroAlt" text="Toplam kira geliri" />
       </VBox>
    </HBox>
 
    <!-- Aktif Kiralamalar Tablosu -->
    <VBox spacing="10.0" VBox.vgrow="ALWAYS">
       <HBox alignment="CENTER_LEFT" spacing="10.0">
-         <Label styleClass="bolum-baslik" text="Aktif kiralamalar" />
+         <Label fx:id="lblBolumBaslik" text="Aktif kiralamalar" />
          <Region HBox.hgrow="ALWAYS" />
-         <Label fx:id="lblAktifSayisi" styleClass="ipucu" text="" />
+         <Label fx:id="lblAktifSayisi" text="" />
       </HBox>
       <TableView fx:id="tblAktifKiralamalar" VBox.vgrow="ALWAYS">
          <columns>
@@ -96,8 +108,8 @@
          </columnResizePolicy>
          <placeholder>
             <VBox alignment="CENTER" spacing="4.0">
-               <Label style="-fx-font-weight: bold;" text="Aktif kiralama bulunmuyor" />
-               <Label styleClass="ipucu" text="Kiralama ve İade sayfasından yeni işlem başlatabilirsiniz." />
+               <Label fx:id="lblBosBaslik" text="Aktif kiralama bulunmuyor" />
+               <Label fx:id="lblBosAlt" text="Kiralama ve İade sayfasından yeni işlem başlatabilirsiniz." />
             </VBox>
          </placeholder>
       </TableView>

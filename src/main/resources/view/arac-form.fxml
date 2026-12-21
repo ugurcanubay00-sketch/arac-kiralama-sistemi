@@ -13,34 +13,38 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefWidth="760.0" spacing="12.0" styleClass="modal-sayfa" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.AracFormController">
+<VBox fx:id="pnlKok" prefWidth="760.0" spacing="12.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.AracFormController">
     <padding>
         <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
     </padding>
 
     <!-- Modal Başlığı -->
     <VBox spacing="2.0">
-        <Label fx:id="lblBaslik" styleClass="modal-baslik" text="Yeni Araç Ekle" />
-        <Label fx:id="lblAltBaslik" styleClass="ipucu" text="Araç görsel bağlantısını ve teknik bilgilerini girin." />
+        <Label fx:id="lblBaslik" text="Yeni Araç Ekle" />
+        <Label fx:id="lblAltBaslik" text="Araç görsel bağlantısını ve teknik bilgilerini girin." />
     </VBox>
 
     <!-- Üst Kart: Büyük Görsel Önizleme + Temel Fiyat/Durum Bilgileri -->
-    <HBox spacing="16.0" style="-fx-padding: 14;" styleClass="modal-kart">
-        <StackPane fx:id="pnlOnizleme" maxHeight="146.0" maxWidth="256.0" minHeight="146.0" minWidth="256.0" prefHeight="146.0" prefWidth="256.0" styleClass="gorsel-onizleme-kutu">
+    <HBox fx:id="pnlUstKart" spacing="16.0">
+        <padding>
+            <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+        </padding>
+
+        <StackPane fx:id="pnlOnizleme" maxHeight="146.0" maxWidth="256.0" minHeight="146.0" minWidth="256.0" prefHeight="146.0" prefWidth="256.0">
             <StackPane fx:id="pnlResimKlip" maxHeight="140.0" maxWidth="250.0" prefHeight="140.0" prefWidth="250.0">
                 <ImageView fx:id="imgOnizleme" fitHeight="136.0" fitWidth="246.0" pickOnBounds="true" preserveRatio="true" smooth="true" />
             </StackPane>
-            <Label fx:id="lblOnizlemeDurum" style="-fx-text-fill: #64748B; -fx-font-size: 12px;" text="Görsel önizlemesi&#10;URL girip 'Önizle'ye basın" textAlignment="CENTER" wrapText="true" />
+            <Label fx:id="lblOnizlemeDurum" text="Görsel önizlemesi&#10;URL girip 'Önizle'ye basın" textAlignment="CENTER" wrapText="true" />
         </StackPane>
 
         <VBox spacing="10.0" HBox.hgrow="ALWAYS">
             <VBox spacing="4.0">
-                <Label styleClass="alan-etiketi" text="Görsel bağlantısı (URL)" />
+                <Label text="Görsel bağlantısı (URL)" />
                 <HBox spacing="8.0">
                     <TextField fx:id="txtGorselUrl" onAction="#gorselOnizle" promptText="https://ornek.com/arac-fotografi.jpg" HBox.hgrow="ALWAYS" />
-                    <Button mnemonicParsing="false" onAction="#gorselOnizle" styleClass="btn-secondary" text="Önizle" />
+                    <Button fx:id="btnOnizle" mnemonicParsing="false" onAction="#gorselOnizle" text="Önizle" />
                 </HBox>
-                <Label style="-fx-font-size: 11px;" styleClass="ipucu" text="JPG, PNG, GIF veya BMP uzantılı doğrudan resim bağlantısı yapıştırın." />
+                <Label fx:id="lblUrlIpucu" text="JPG, PNG, GIF veya BMP uzantılı doğrudan resim bağlantısı yapıştırın." />
             </VBox>
 
             <GridPane hgap="10.0" vgap="6.0">
@@ -50,15 +54,15 @@
                     <ColumnConstraints hgrow="ALWAYS" percentWidth="33.4" />
                 </columnConstraints>
                 <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                    <Label styleClass="alan-etiketi" text="Araç tipi" />
+                    <Label text="Araç tipi" />
                     <ComboBox fx:id="cmbTip" maxWidth="1.7976931348623157E308" promptText="Seçiniz" />
                 </VBox>
                 <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                    <Label styleClass="alan-etiketi" text="Durum" />
+                    <Label text="Durum" />
                     <ComboBox fx:id="cmbDurum" maxWidth="1.7976931348623157E308" promptText="Seçiniz" />
                 </VBox>
                 <VBox spacing="4.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                    <Label styleClass="alan-etiketi" text="Günlük ücret (₺)" />
+                    <Label text="Günlük ücret (₺)" />
                     <TextField fx:id="txtGunlukUcret" promptText="Örn. 1500" />
                 </VBox>
             </GridPane>
@@ -66,8 +70,12 @@
     </HBox>
 
     <!-- Alt Kart: Kimlik ve Teknik Özellikler -->
-    <VBox spacing="8.0" style="-fx-padding: 14 16;" styleClass="modal-kart">
-        <Label styleClass="bolum-baslik" text="Teknik ve Genel Özellikler" />
+    <VBox fx:id="pnlAltKart" spacing="8.0">
+        <padding>
+            <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+        </padding>
+
+        <Label fx:id="lblBolumBaslik" text="Teknik ve Genel Özellikler" />
         <GridPane hgap="12.0" vgap="10.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
@@ -76,54 +84,54 @@
             </columnConstraints>
 
             <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                <Label styleClass="alan-etiketi" text="Marka" />
+                <Label text="Marka" />
                 <TextField fx:id="txtMarka" promptText="Örn. Renault" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                <Label styleClass="alan-etiketi" text="Model" />
+                <Label text="Model" />
                 <TextField fx:id="txtModel" promptText="Örn. Clio" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                <Label styleClass="alan-etiketi" text="Plaka" />
+                <Label text="Plaka" />
                 <TextField fx:id="txtPlaka" promptText="Örn. 06 ABC 123" />
             </VBox>
 
             <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                <Label styleClass="alan-etiketi" text="Yakıt türü" />
+                <Label text="Yakıt türü" />
                 <ComboBox fx:id="cmbYakitTuru" maxWidth="1.7976931348623157E308" promptText="Seçiniz" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                <Label styleClass="alan-etiketi" text="Model yılı" />
+                <Label text="Model yılı" />
                 <TextField fx:id="txtModelYili" promptText="Örn. 2023" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                <Label styleClass="alan-etiketi" text="Renk" />
+                <Label text="Renk" />
                 <TextField fx:id="txtRenk" promptText="Örn. Beyaz" />
             </VBox>
 
             <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
-                <Label styleClass="alan-etiketi" text="Kilometre" />
+                <Label text="Kilometre" />
                 <TextField fx:id="txtKilometre" promptText="Örn. 45000" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                <Label styleClass="alan-etiketi" text="Motor hacmi" />
+                <Label text="Motor hacmi" />
                 <TextField fx:id="txtMotorHacmi" promptText="Örn. 1.5 dCi" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
-                <Label styleClass="alan-etiketi" text="Beygir gücü (HP)" />
+                <Label text="Beygir gücü (HP)" />
                 <TextField fx:id="txtBeygirGucu" promptText="Örn. 115" />
             </VBox>
 
             <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
-                <Label styleClass="alan-etiketi" text="Maks. hız (km/s)" />
+                <Label text="Maks. hız (km/s)" />
                 <TextField fx:id="txtHiz" promptText="Örn. 195" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                <Label styleClass="alan-etiketi" text="Koltuk sayısı" />
+                <Label text="Koltuk sayısı" />
                 <TextField fx:id="txtKoltukSayisi" promptText="Örn. 5" />
             </VBox>
             <VBox spacing="4.0" GridPane.columnIndex="2" GridPane.rowIndex="3">
-                <Label styleClass="alan-etiketi" text="Kapı sayısı" />
+                <Label text="Kapı sayısı" />
                 <TextField fx:id="txtKapiSayisi" promptText="Örn. 5" />
             </VBox>
         </GridPane>
@@ -135,7 +143,7 @@
             <Insets top="2.0" />
         </padding>
         <Region HBox.hgrow="ALWAYS" />
-        <Button cancelButton="true" mnemonicParsing="false" onAction="#iptal" styleClass="btn-secondary" text="İptal" />
-        <Button fx:id="btnKaydet" defaultButton="true" mnemonicParsing="false" onAction="#kaydet" styleClass="btn-primary" text="Kaydet" />
+        <Button fx:id="btnIptal" cancelButton="true" mnemonicParsing="false" onAction="#iptal" text="İptal" />
+        <Button fx:id="btnKaydet" defaultButton="true" mnemonicParsing="false" onAction="#kaydet" text="Kaydet" />
     </HBox>
 </VBox>

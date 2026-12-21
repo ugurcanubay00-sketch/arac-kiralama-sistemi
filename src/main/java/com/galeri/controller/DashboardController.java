@@ -8,12 +8,21 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.FontWeight;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -35,6 +44,29 @@ public class DashboardController {
     @FXML private Label lblToplamCiro;
     @FXML private Label lblToplamCiroAlt;
     @FXML private Label lblAktifSayisi;
+    @FXML private VBox pnlKok;
+    @FXML private Label lblBaslik;
+    @FXML private Label lblAltBaslik;
+    @FXML private Button btnYenile;
+
+    @FXML private VBox kartToplam;
+    @FXML private VBox kartBosta;
+    @FXML private VBox kartKirada;
+    @FXML private VBox kartCiro;
+
+    @FXML private Label lblToplamBaslik;
+    @FXML private Label lblBostaBaslik;
+    @FXML private Label lblKiradaBaslik;
+    @FXML private Label lblCiroBaslik;
+
+    @FXML private Region noktaGri;
+    @FXML private Region noktaYesil;
+    @FXML private Region noktaSari;
+    @FXML private Region noktaMavi;
+
+    @FXML private Label lblBolumBaslik;
+    @FXML private Label lblBosBaslik;
+    @FXML private Label lblBosAlt;
 
     @FXML private TableView<Kiralama> tblAktifKiralamalar;
     @FXML private TableColumn<Kiralama, String> colArac;
@@ -49,6 +81,8 @@ public class DashboardController {
 
     @FXML
     private void initialize() {
+        gorunumuUygula();
+
         colArac.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAracBilgisi()));
         colMusteri.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMusteriAdSoyad()));
         colBaslangic.setCellValueFactory(c ->
@@ -60,19 +94,71 @@ public class DashboardController {
         colTutar.setCellValueFactory(c -> new SimpleDoubleProperty(c.getValue().getToplamTutar()));
         UiYardimci.paraSutunu(colTutar);
 
-        // Teslim tarihi geçmiş satırlara "gecikmis" stil sınıfı ekler.
+        // Teslim tarihi geçmiş satırları CSS olmadan arka plan rengiyle vurgular.
+        tblAktifKiralamalar.focusedProperty().addListener((obs, eski, yeni) -> tblAktifKiralamalar.refresh());
         tblAktifKiralamalar.setRowFactory(tv -> new TableRow<>() {
+            private void rengiGuncelle() {
+                Kiralama k = getItem();
+                if (isEmpty() || k == null) {
+                    setBackground(Background.EMPTY);
+                } else if (isSelected()) {
+                    String secimHex = tv.isFocused() ? "#0B3B6B" : "#E2E8F0";
+                    setBackground(new Background(new BackgroundFill(
+                            Color.web(secimHex), CornerRadii.EMPTY, Insets.EMPTY)));
+                } else if (k.getBitisTarihi().isBefore(LocalDate.now())) {
+                    setBackground(new Background(new BackgroundFill(
+                            Color.web("#FEF2F2"), CornerRadii.EMPTY, Insets.EMPTY)));
+                } else {
+                    String zebraHex = (getIndex() % 2 == 1) ? "#F8FAFC" : "#FFFFFF";
+                    setBackground(new Background(new BackgroundFill(
+                            Color.web(zebraHex), CornerRadii.EMPTY, Insets.EMPTY)));
+                }
+            }
+
             @Override
             protected void updateItem(Kiralama k, boolean bos) {
                 super.updateItem(k, bos);
-                getStyleClass().remove("gecikmis");
-                if (!bos && k != null && k.getBitisTarihi().isBefore(LocalDate.now())) {
-                    getStyleClass().add("gecikmis");
-                }
+                rengiGuncelle();
+            }
+
+            @Override
+            public void updateSelected(boolean selected) {
+                super.updateSelected(selected);
+                rengiGuncelle();
             }
         });
 
         yenile();
+    }
+
+    private void gorunumuUygula() {
+        GorunumYardimci.sayfaArkaplani(pnlKok);
+        GorunumYardimci.yazi(lblBaslik, "#0F172A", 24, FontWeight.BOLD);
+        GorunumYardimci.yazi(lblAltBaslik, "#64748B", 13, FontWeight.NORMAL);
+        GorunumYardimci.ikincilButon(btnYenile);
+
+        for (VBox kart : new VBox[]{kartToplam, kartBosta, kartKirada, kartCiro}) {
+            GorunumYardimci.kartStili(kart, 12);
+        }
+        for (Label baslik : new Label[]{lblToplamBaslik, lblBostaBaslik, lblKiradaBaslik, lblCiroBaslik}) {
+            GorunumYardimci.yazi(baslik, "#64748B", 12.5, FontWeight.SEMI_BOLD);
+        }
+        for (Label deger : new Label[]{lblToplamArac, lblBostaArac, lblKiradaArac, lblToplamCiro}) {
+            GorunumYardimci.yazi(deger, "#0F172A", 26, FontWeight.BOLD);
+        }
+        for (Label alt : new Label[]{lblToplamAracAlt, lblBostaAracAlt, lblKiradaAracAlt, lblToplamCiroAlt}) {
+            GorunumYardimci.yazi(alt, "#64748B", 12, FontWeight.NORMAL);
+        }
+
+        GorunumYardimci.kutu(noktaGri, "#94A3B8", null, 999, 0);
+        GorunumYardimci.kutu(noktaYesil, "#22C55E", null, 999, 0);
+        GorunumYardimci.kutu(noktaSari, "#F59E0B", null, 999, 0);
+        GorunumYardimci.kutu(noktaMavi, "#3B82F6", null, 999, 0);
+
+        GorunumYardimci.yazi(lblBolumBaslik, "#0F172A", 16, FontWeight.BOLD);
+        GorunumYardimci.yazi(lblAktifSayisi, "#64748B", 12.5, FontWeight.NORMAL);
+        GorunumYardimci.yazi(lblBosBaslik, "#334155", 13.5, FontWeight.BOLD);
+        GorunumYardimci.yazi(lblBosAlt, "#64748B", 12.5, FontWeight.NORMAL);
     }
 
     @FXML
@@ -131,12 +217,11 @@ public class DashboardController {
         return fark == 0 ? "Bugün teslim" : fark + " gün kaldı";
     }
 
-    /** "Süre" sütununda kalan/geciken günü renkli rozet olarak çizer. */
+    /** "Süre" sütununda kalan/geciken günü CSS olmadan renkli rozet olarak çizer. */
     private static class SureRozetHucresi extends TableCell<Kiralama, String> {
         private final Label rozet = new Label();
 
         private SureRozetHucresi() {
-            rozet.getStyleClass().add("rozet");
             setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         }
 
@@ -153,13 +238,15 @@ public class DashboardController {
             Kiralama k = getTableView().getItems().get(indeks);
             long fark = ChronoUnit.DAYS.between(LocalDate.now(), k.getBitisTarihi());
 
-            rozet.getStyleClass().removeAll("rozet-bosta", "rozet-uyari", "rozet-gecikmis");
             if (fark < 0) {
-                rozet.getStyleClass().add("rozet-gecikmis");
+                GorunumYardimci.kutu(rozet, "#FEE2E2", null, 999, 0, new Insets(3, 10, 3, 10));
+                GorunumYardimci.yazi(rozet, "#991B1B", 11.5, FontWeight.SEMI_BOLD);
             } else if (fark <= 2) {
-                rozet.getStyleClass().add("rozet-uyari");
+                GorunumYardimci.kutu(rozet, "#FEF3C7", null, 999, 0, new Insets(3, 10, 3, 10));
+                GorunumYardimci.yazi(rozet, "#92400E", 11.5, FontWeight.SEMI_BOLD);
             } else {
-                rozet.getStyleClass().add("rozet-bosta");
+                GorunumYardimci.kutu(rozet, "#DCFCE7", null, 999, 0, new Insets(3, 10, 3, 10));
+                GorunumYardimci.yazi(rozet, "#166534", 11.5, FontWeight.SEMI_BOLD);
             }
 
             rozet.setText(metin);

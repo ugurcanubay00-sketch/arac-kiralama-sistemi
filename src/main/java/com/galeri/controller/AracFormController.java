@@ -6,34 +6,46 @@ import com.galeri.model.AracDurumu;
 import javafx.beans.value.ChangeListener;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 import java.sql.SQLException;
 import java.util.Locale;
+import java.util.Set;
 
 /** Araç ekleme, düzenleme ve büyük görselli detay modal penceresi kontrolcüsü. */
 public class AracFormController {
 
+    @FXML private VBox pnlKok;
     @FXML private Label lblBaslik;
     @FXML private Label lblAltBaslik;
 
+    @FXML private HBox pnlUstKart;
+    @FXML private StackPane pnlOnizleme;
     @FXML private StackPane pnlResimKlip;
     @FXML private ImageView imgOnizleme;
     @FXML private Label lblOnizlemeDurum;
     @FXML private TextField txtGorselUrl;
+    @FXML private Button btnOnizle;
+    @FXML private Label lblUrlIpucu;
 
     @FXML private ComboBox<String> cmbTip;
     @FXML private ComboBox<AracDurumu> cmbDurum;
     @FXML private TextField txtGunlukUcret;
 
+    @FXML private VBox pnlAltKart;
+    @FXML private Label lblBolumBaslik;
     @FXML private TextField txtMarka;
     @FXML private TextField txtModel;
     @FXML private TextField txtPlaka;
@@ -46,6 +58,7 @@ public class AracFormController {
     @FXML private TextField txtHiz;
     @FXML private TextField txtKoltukSayisi;
     @FXML private TextField txtKapiSayisi;
+    @FXML private Button btnIptal;
     @FXML private Button btnKaydet;
 
     private final AracDAO aracDAO = new AracDAO();
@@ -70,6 +83,8 @@ public class AracFormController {
 
     @FXML
     private void initialize() {
+        gorunumuUygula();
+
         cmbTip.setItems(FXCollections.observableArrayList(Arac.TIPLER));
         cmbDurum.setItems(FXCollections.observableArrayList(AracDurumu.BOSTA, AracDurumu.BAKIMDA));
         cmbYakitTuru.setItems(FXCollections.observableArrayList(Arac.YAKIT_TURLERI));
@@ -90,6 +105,37 @@ public class AracFormController {
                 gorselOnizle();
             }
         });
+    }
+
+    private void gorunumuUygula() {
+        GorunumYardimci.sayfaArkaplani(pnlKok);
+        GorunumYardimci.yazi(lblBaslik, "#0F172A", 20, FontWeight.BOLD);
+        GorunumYardimci.yazi(lblAltBaslik, "#64748B", 12.5, FontWeight.NORMAL);
+
+        GorunumYardimci.kartStili(pnlUstKart, 12);
+        GorunumYardimci.kartStili(pnlAltKart, 12);
+        GorunumYardimci.kutu(pnlOnizleme, "#F8FAFC", "#E2E8F0", 10, 1, Insets.EMPTY);
+
+        GorunumYardimci.yazi(lblOnizlemeDurum, "#64748B", 12, FontWeight.NORMAL);
+        GorunumYardimci.yazi(lblUrlIpucu, "#64748B", 11, FontWeight.NORMAL);
+        GorunumYardimci.yazi(lblBolumBaslik, "#0F172A", 14, FontWeight.BOLD);
+
+        GorunumYardimci.alanEtiketleriniStille(pnlUstKart, Set.of(lblOnizlemeDurum, lblUrlIpucu));
+        GorunumYardimci.alanEtiketleriniStille(pnlAltKart, Set.of(lblBolumBaslik));
+
+        GorunumYardimci.ikincilButon(btnOnizle);
+        GorunumYardimci.ikincilButon(btnIptal);
+        GorunumYardimci.birincilButon(btnKaydet);
+
+        for (TextField alan : new TextField[]{
+                txtGorselUrl, txtGunlukUcret, txtMarka, txtModel, txtPlaka,
+                txtModelYili, txtRenk, txtKilometre, txtMotorHacmi,
+                txtBeygirGucu, txtHiz, txtKoltukSayisi, txtKapiSayisi}) {
+            GorunumYardimci.girdiStili(alan);
+        }
+        GorunumYardimci.girdiStili(cmbTip);
+        GorunumYardimci.girdiStili(cmbDurum);
+        GorunumYardimci.girdiStili(cmbYakitTuru);
     }
 
     public void setStage(Stage stage) {

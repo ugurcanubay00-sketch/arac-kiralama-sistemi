@@ -11,43 +11,46 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="720.0" prefWidth="970.0" spacing="18.0" styleClass="sayfa" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.MusteriController">
+<VBox fx:id="pnlKok" prefHeight="720.0" prefWidth="970.0" spacing="18.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.galeri.controller.MusteriController">
    <padding>
       <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
    </padding>
-   <Label styleClass="sayfa-baslik" text="Müşteriler" />
-   <VBox spacing="14.0" styleClass="kart">
+   <Label fx:id="lblBaslik" text="Müşteriler" />
+   <VBox fx:id="pnlFormKart" spacing="14.0">
+      <padding>
+         <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+      </padding>
       <GridPane hgap="16.0" vgap="12.0">
          <columnConstraints>
             <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
             <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
          </columnConstraints>
          <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
-            <Label styleClass="alan-etiketi" text="Ad" />
+            <Label text="Ad" />
             <TextField fx:id="txtAd" promptText="Örn. Ayşe" />
          </VBox>
          <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
-            <Label styleClass="alan-etiketi" text="Soyad" />
+            <Label text="Soyad" />
             <TextField fx:id="txtSoyad" promptText="Örn. Yılmaz" />
          </VBox>
          <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
-            <Label styleClass="alan-etiketi" text="Telefon" />
+            <Label text="Telefon" />
             <TextField fx:id="txtTelefon" promptText="Örn. 0532 123 45 67" />
          </VBox>
          <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-            <Label styleClass="alan-etiketi" text="Ehliyet numarası" />
+            <Label text="Ehliyet numarası" />
             <TextField fx:id="txtEhliyetNo" promptText="Ehliyet numarası" />
          </VBox>
       </GridPane>
       <HBox spacing="10.0">
-         <Button mnemonicParsing="false" onAction="#ekle" styleClass="btn-primary" text="Müşteri ekle" />
-         <Button mnemonicParsing="false" onAction="#guncelle" styleClass="btn-secondary" text="Seçiliyi güncelle" />
-         <Button mnemonicParsing="false" onAction="#sil" styleClass="btn-danger" text="Seçiliyi sil" />
-         <Button mnemonicParsing="false" onAction="#formuTemizle" styleClass="btn-secondary" text="Formu temizle" />
+         <Button fx:id="btnEkle" mnemonicParsing="false" onAction="#ekle" text="Müşteri ekle" />
+         <Button fx:id="btnGuncelle" mnemonicParsing="false" onAction="#guncelle" text="Seçiliyi güncelle" />
+         <Button fx:id="btnSil" mnemonicParsing="false" onAction="#sil" text="Seçiliyi sil" />
+         <Button fx:id="btnTemizle" mnemonicParsing="false" onAction="#formuTemizle" text="Formu temizle" />
       </HBox>
    </VBox>
    <HBox alignment="CENTER_LEFT" spacing="10.0">
-      <Label styleClass="bolum-baslik" text="Müşteri listesi">
+      <Label fx:id="lblBolumBaslik" text="Müşteri listesi">
          <HBox.margin>
             <Insets right="12.0" />
          </HBox.margin>
@@ -66,7 +69,7 @@
          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
       </columnResizePolicy>
       <placeholder>
-         <Label text="Kayıtlı müşteri yok veya aramaya uyan müşteri bulunamadı." />
+         <Label fx:id="lblBos" text="Kayıtlı müşteri yok veya aramaya uyan müşteri bulunamadı." />
       </placeholder>
    </TableView>
 </VBox>
